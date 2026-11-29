@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kobus Bosman</title>
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --fg: #1a1a1a;
+      --muted: #6b6b6b;
+      --accent: #4c774f;
+      --line: #e4e1da;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181a;
+        --fg: #ececec;
+        --muted: #9a9a9a;
+        --accent: #8fbf92;
+        --line: #2c2f33;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    main { max-width: 420px; width: 100%; }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin: 0 0 6px;
+    }
+    .tagline { color: var(--muted); margin: 0 0 28px; }
+    ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    li { border-bottom: 1px solid var(--line); }
+    a {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 2px;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    a:hover span:last-child, a:focus span:last-child { color: var(--accent); transform: translateX(3px); }
+    a span:last-child { color: var(--muted); transition: transform 120ms, color 120ms; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kobus Bosman</h1>
+    <p class="tagline">R developer</p>
+    <ul>
+      <li><a href="wedding/"><span>Allison &amp; Kobus wedding</span><span>&rarr;</span></a></li>
+      <li><a href="https://github.com/kobusbosman"><span>GitHub</span><span>&rarr;</span></a></li>
+    </ul>
+  </main>
+</body>
+</html>
