@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kobus Bosman</title>
+  <meta name="description" content="Kobus Bosman: R developer, former HIV researcher, barefoot marathon runner.">
   <style>
     :root {
       --bg: #fbfaf7;
@@ -11,6 +12,12 @@
       --muted: #6b6b6b;
       --accent: #4c774f;
       --line: #e4e1da;
+      --code-bg: #1f2420;
+      --code-fg: #e8ece6;
+      --code-muted: #8fa391;
+      --code-accent: #9fd3a3;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -19,49 +26,190 @@
         --muted: #9a9a9a;
         --accent: #8fbf92;
         --line: #2c2f33;
+        --code-bg: #0f1210;
       }
     }
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
+      font-family: var(--sans);
+      line-height: 1.6;
     }
-    main { max-width: 420px; width: 100%; }
-    h1 {
-      font-size: 2rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin: 0 0 6px;
+    main { max-width: 700px; margin: 0 auto; padding: 64px 16px 48px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+
+    /* Hero */
+    .hero { display: flex; gap: 28px; align-items: center; margin: 0 0 28px; }
+    .hero img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 3px solid var(--line); }
+    .tags { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); margin: 0 0 8px; }
+    .tags b { color: var(--accent); font-weight: 500; }
+    h1 { font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 8px; }
+    .role { color: var(--muted); margin: 0; }
+    @media (max-width: 520px) {
+      .hero { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .hero img { width: 104px; height: 104px; }
     }
-    .tagline { color: var(--muted); margin: 0 0 28px; }
-    ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-    li { border-bottom: 1px solid var(--line); }
-    a {
-      display: flex;
-      justify-content: space-between;
-      padding: 14px 2px;
-      color: var(--fg);
-      text-decoration: none;
+    .lead { font-size: 1.08rem; margin: 0 0 20px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 40px; padding: 0; list-style: none; font-family: var(--mono); font-size: 0.9rem; }
+
+    /* Code block */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      padding: 20px 22px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 0 0 56px;
     }
-    a:hover span:last-child, a:focus span:last-child { color: var(--accent); transform: translateX(3px); }
-    a span:last-child { color: var(--muted); transition: transform 120ms, color 120ms; }
+    pre .c { color: var(--code-muted); }
+    pre .f { color: var(--code-accent); }
+    pre .s { color: #e6c07b; }
+
+    /* Sections */
+    section { margin: 0 0 52px; }
+    h2 { font-family: var(--mono); font-size: 0.95rem; font-weight: 500; color: var(--accent); margin: 0 0 14px; }
+    ul.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    ul.list li { border-bottom: 1px solid var(--line); padding: 13px 0; }
+    .title { font-weight: 600; color: var(--fg); text-decoration: none; }
+    a.title:hover, a.title:focus { color: var(--accent); }
+    ul.list p { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+    .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+    .badge { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+
+    details summary { cursor: pointer; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); padding: 10px 0; }
+    details[open] summary { margin-bottom: 4px; }
+
+    footer { border-top: 1px solid var(--line); padding-top: 20px; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--muted); }
   </style>
 </head>
 <body>
   <main>
-    <h1>Kobus Bosman</h1>
-    <p class="tagline">R developer</p>
-    <ul>
-      <li><a href="wedding/"><span>Allison &amp; Kobus wedding</span><span>&rarr;</span></a></li>
-      <li><a href="https://github.com/kobusbosman"><span>GitHub</span><span>&rarr;</span></a></li>
+    <div class="hero">
+      <img src="img/kobus.jpg" alt="Portrait of Kobus Bosman">
+      <div>
+        <p class="tags">{ <b>R</b> · Shiny · packages · CI/CD }</p>
+        <h1>Kobus Bosman</h1>
+        <p class="role">R developer at Statistics Netherlands (CBS)</p>
+      </div>
+    </div>
+
+    <p class="lead">Hi! I started out in the lab, hunting for where HIV hides, and found that the data and code were what I enjoyed most. Since then I've worked as a data scientist, an application developer and a scientific programmer. Now I build R packages, Shiny apps and pipelines, and I like helping teams write code they can trust.</p>
+    <ul class="links">
+      <li><a href="https://github.com/kobusbosman">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/kobusbosman/">LinkedIn</a></li>
+      <li><a href="mailto:website@kobusbosman.nl">Email</a></li>
     </ul>
+
+<pre><span class="c"># how I like to work</span>
+<span class="f">library</span>(kobus)
+
+data |&gt;
+  <span class="f">tidy</span>() |&gt;
+  <span class="f">test</span>(coverage = <span class="s">"high"</span>) |&gt;
+  <span class="f">deploy</span>() |&gt;
+  <span class="f">explain</span>(to = <span class="s">"humans"</span>)
+<span class="c">#&gt; ✔ Live, tested and documented</span></pre>
+
+    <section id="projects">
+      <h2>~/projects</h2>
+      <ul class="list">
+        <li>
+          <div class="row">
+            <span><a class="title" href="wedding/">Allison &amp; Kobus wedding website</a><span class="badge">Posit Shiny contest 2024</span></span>
+          </div>
+          <p>Our wedding website, built in Shiny. It received an <a href="https://posit.co/blog/winners-of-the-2024-shiny-contest/">honorable mention</a> in the 2024 Shiny contest. Now preserved as a static page.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="work">
+      <h2>~/work</h2>
+      <ul class="list">
+        <li>
+          <div class="row"><span class="title">R developer · Statistics Netherlands (CBS)</span><span class="when">now</span></div>
+          <p>Nature statistics: R code, tests and pipelines that turn monitoring data into official statistics.</p>
+        </li>
+        <li>
+          <div class="row"><span class="title">Scientific programmer · Rijk Zwaan</span><span class="when">2021 – 2026</span></div>
+          <p>R packages, Shiny apps and plumber APIs for a team of biostatisticians. Led our coding guidelines, set up CI/CD, Docker and renv, and models for genetic marker interpolation.</p>
+        </li>
+        <li>
+          <div class="row"><span class="title">Application developer · Philips</span><span class="when">2020 – 2021</span></div>
+          <p>E-health solutions on the VitalHealth platform: diabetes tracking, wound registration and sleep analysis.</p>
+        </li>
+        <li>
+          <div class="row"><span class="title">Data scientist / software developer · Tessella</span><span class="when">2018 – 2019</span></div>
+          <p>Projects for Unilever and BP, from custom Power BI visuals in R to drilling-data visualisation in Python and C++.</p>
+        </li>
+        <li>
+          <div class="row"><span class="title">PhD Infection &amp; Immunology · UMC Utrecht</span><span class="when">2014 – 2018</span></div>
+          <p>How and where HIV hides during treatment: sequencing and digital PCR, analysed in R and Python.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>~/publications</h2>
+      <ul class="list">
+        <li>
+          <span class="title">Development of sensitive ddPCR assays to reliably quantify the proviral DNA reservoir in all common circulating HIV subtypes and recombinant forms</span>
+          <p>Bosman et al. · Journal of the International AIDS Society, 2018</p>
+        </li>
+        <li>
+          <span class="title">Comparison of digital PCR platforms and semi-nested qPCR as a tool to determine the size of the HIV reservoir</span>
+          <p>Bosman et al. · Scientific Reports, 2015</p>
+        </li>
+        <li>
+          <span class="title">Selective decline of intact HIV reservoirs during the first decade of ART followed by stabilization in memory T cell subsets</span>
+          <p>Nühn, Bosman et al. · AIDS, 2025</p>
+        </li>
+      </ul>
+      <details>
+        <summary>6 more</summary>
+        <ul class="list">
+          <li><span class="title">Autopsy study defines composition and dynamics of the HIV-1 reservoir after allogeneic hematopoietic stem cell transplantation with CCR5Δ32/Δ32 donor cells</span><p>Huyveneers et al. · Viruses, 2022</p></li>
+          <li><a class="title" href="https://doi.org/10.3389/fcimb.2021.758331">Balancing selection of the intracellular pathogen response in natural Caenorhabditis elegans populations</a><p>van Sluijs, Bosman et al. · Frontiers in Cellular and Infection Microbiology, 2022</p></li>
+          <li><span class="title">Digital PCR as a tool to measure HIV persistence</span><p>Rutsaert, Bosman et al. · Retrovirology, 2018</p></li>
+          <li><span class="title">Robust regression methods for real-time polymerase chain reaction</span><p>Trypsteen et al. · Analytical Biochemistry, 2015</p></li>
+          <li><span class="title">A heritable antiviral RNAi response limits Orsay virus infection in Caenorhabditis elegans N2</span><p>Sterken et al. · PLOS ONE, 2014</p></li>
+          <li><span class="title">A rapid and massive gene expression shift marking adolescent transition in C. elegans</span><p>Snoek et al. · Scientific Reports, 2014</p></li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="offline">
+      <h2>~/offline</h2>
+      <ul class="list">
+        <li>
+          <span class="title">Barefoot running</span>
+          <p>Three marathons: Rotterdam 2022 in regular running shoes, Bruges 2024 in Vibram FiveFingers, Paris 2025 in running sandals. Never going back.</p>
+        </li>
+        <li>
+          <span class="title">Musical theater</span>
+          <p>Singing, dancing and acting, well outside my comfort zone.</p>
+        </li>
+        <li>
+          <span class="title">Piano and zen</span>
+          <p>Teaching myself piano (Für Elise, minus the hard part; Bohemian Rhapsody in progress) and practising zen meditation.</p>
+        </li>
+        <li>
+          <span class="title">Gym and mountain biking</span>
+          <p>Free weights three times a week, plus running and mountain biking.</p>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      © Kobus Bosman · Amersfoort · <a href="https://github.com/kobusbosman/kobusbosman.github.io">source</a>
+    </footer>
   </main>
 </body>
 </html>
